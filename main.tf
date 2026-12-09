@@ -13,5 +13,15 @@ resource "azurerm_log_analytics_solution" "log_analytics_solutions" {
     promotion_code = each.value.plan.promotion_code
     publisher      = each.value.plan.publisher
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
